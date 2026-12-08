@@ -197,6 +197,7 @@
       <button class="month-tab" id="tab-september" data-month="september">September 2026</button>
       <button class="month-tab" id="tab-october" data-month="october">October 2026</button>
       <button class="month-tab" id="tab-november" data-month="november">November 2026</button>
+      <button class="month-tab" id="tab-december" data-month="december">December 2026</button>
     </div>
     <span class="snapshot-badge">&#128248; Static snapshot</span>
   </div>
@@ -314,7 +315,7 @@
 </div>
 
 <div class="footer">
-  Follows Support Team KPI Dashboard &bull; Data from Support Team &ndash; Agent Reporting (private) &bull; May &ndash; November 2026
+  Follows Support Team KPI Dashboard &bull; Data from Support Team &ndash; Agent Reporting (private) &bull; May &ndash; December 2026
 </div>
 
 <script>
@@ -583,6 +584,42 @@ var DATASETS = {
       loginTime: '8:16', activeTime: '7:28', utilized: 90.45,
       chatAHT: '00:19', fulfByResp: 218
     }
+  },
+  december: {
+    startISO: '2026-12-01', endISO: '2026-12-08',
+    agents: [
+      {
+        name: 'Geal Ann Lorico',
+        workedHrs: 34, days: 4.3, fulfilled: 106, noReply: 6,
+        fcr: 40.74, qa: 96.19, csat: null,
+        cxPerDay: 23, handleTime: '2:19', handlePerCust: '05:59',
+        loginTime: '8:10', activeTime: '7:29', utilized: 92,
+        chatAHT: '02:15', fulfByResp: 106
+      },
+      {
+        name: 'Jessica Iba\xf1ez',
+        workedHrs: 8, days: 1.0, fulfilled: 12, noReply: 2,
+        fcr: null, qa: null, csat: null,
+        cxPerDay: 10, handleTime: '2:02', handlePerCust: '12:30',
+        loginTime: null, activeTime: null, utilized: null,
+        chatAHT: '00:00', fulfByResp: 10, newAgent: true
+      },
+      {
+        name: 'Roynalyn Malcampo',
+        workedHrs: 30, days: 3.8, fulfilled: 82, noReply: 2,
+        fcr: 41.01, qa: 100.00, csat: null,
+        cxPerDay: 21, handleTime: '2:59', handlePerCust: '08:28',
+        loginTime: '8:12', activeTime: '7:19', utilized: 89,
+        chatAHT: '05:05', fulfByResp: 80
+      }
+    ],
+    team: {
+      workedHrs: 24, days: 3.0, fulfilled: 67, noReply: 3,
+      fcr: 40.87, qa: 98.10, csat: null,
+      cxPerDay: 17, handleTime: '2:27', handlePerCust: '08:59',
+      loginTime: '8:11', activeTime: '7:24', utilized: 90.39,
+      chatAHT: '02:27', fulfByResp: 64
+    }
   }
 };
 
@@ -596,7 +633,8 @@ function getDatesFromURL() {
   if (m === 'august') return { key: 'august' };
   if (m === 'september') return { key: 'september' };
   if (m === 'october') return { key: 'october' };
-  return { key: 'november' };
+  if (m === 'november') return { key: 'november' };
+  return { key: 'december' };
 }
 function switchMonth(key) {
   window.location.href = window.location.pathname + '?month=' + key;
